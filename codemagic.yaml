@@ -1,0 +1,15 @@
+workflows:
+  ios-workflow:
+    name: Financeiro iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Instalar dependências
+        script: flutter pub get
+      - name: Compilar para iOS
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app
